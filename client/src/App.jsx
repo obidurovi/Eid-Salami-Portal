@@ -321,7 +321,12 @@ export default function App() {
 
   const openPaymentApp = (provider) => {
     const links = {
-      bKash: { app: "bkash://payment", web: "https://www.bkash.com/" },
+      bKash: {
+        app: "bkash://payment",
+        androidIntent:
+          "intent://payment#Intent;scheme=bkash;package=com.bKash.customerapp;end",
+        web: "https://www.bkash.com/",
+      },
       Nagad: { app: "nagad://payment", web: "https://www.nagad.com.bd/" },
     };
 
@@ -337,14 +342,39 @@ export default function App() {
     }
 
     setToast(`Opening ${provider} app...`);
-    const startedAt = Date.now();
-    window.location.href = target.app;
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    let appOpened = false;
 
-    setTimeout(() => {
-      if (Date.now() - startedAt < 1600) {
+    const markOpened = () => {
+      if (document.visibilityState === "hidden") {
+        appOpened = true;
+      }
+    };
+
+    const cleanup = () => {
+      window.removeEventListener("blur", markOpened);
+      document.removeEventListener("visibilitychange", markOpened);
+      window.removeEventListener("pagehide", markOpened);
+    };
+
+    window.addEventListener("blur", markOpened);
+    document.addEventListener("visibilitychange", markOpened);
+    window.addEventListener("pagehide", markOpened);
+
+    const fallbackTimer = setTimeout(() => {
+      cleanup();
+      if (!appOpened && document.visibilityState === "visible") {
         window.location.href = target.web;
       }
-    }, 1200);
+    }, 1800);
+
+    const launchUrl = isAndroid && target.androidIntent ? target.androidIntent : target.app;
+    window.location.href = launchUrl;
+
+    setTimeout(() => {
+      clearTimeout(fallbackTimer);
+      cleanup();
+    }, 3200);
   };
 
   const submitWish = async (event) => {

@@ -275,7 +275,7 @@ function PaymentMethodChips({ value, onChange, options }) {
 }
 
 export default function App() {
-  const [details, setDetails] = useState(null);
+  const [details, setDetails] = useState(FALLBACK_DETAILS);
   const [toast, setToast] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
@@ -300,8 +300,7 @@ export default function App() {
     };
 
     load().catch(() => {
-      setDetails(FALLBACK_DETAILS);
-      setToast("Using fallback details. API is temporarily unavailable.");
+      setToast("Live data is delayed. Showing saved portal details.");
     });
   }, []);
 
@@ -480,7 +479,7 @@ export default function App() {
       <header className="hero">
         <div className="hero-copy">
           <p className="kicker">Eidy Festival 2026</p>
-          <h1>{details ? `${details.owner}'s Eidy Salami Studio` : "Loading Eidy Salami Studio..."}</h1>
+          <h1>{details ? `${details.owner}'s Eid Salami Portal` : "Obidur Rahman's Eid Salami Portal"}</h1>
           <p className="city">{details?.city || "Bangladesh"}</p>
           <p className="festival-badge">Crescent Night • Lantern Glow • Eid Blessings</p>
           <p className="note">{details?.note || "Preparing your festive Eidy experience and payment channels..."}</p>

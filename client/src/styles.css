@@ -146,31 +146,31 @@ h1 {
     linear-gradient(140deg, rgba(12, 43, 34, 0.45), rgba(7, 24, 19, 0.32));
 }
 
-.countdown {
+.eid-celebration {
   margin-top: 1rem;
   display: grid;
-  grid-template-columns: repeat(4, minmax(60px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.4rem, 1.5vw, 0.55rem);
 }
 
-.countdown div {
-  text-align: center;
+.eid-celebration div {
+  text-align: left;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(245, 197, 111, 0.19);
-  padding: 0.5rem;
+  padding: 0.65rem;
   border-radius: 0.8rem;
   min-width: 0;
 }
 
-.countdown strong {
+.eid-celebration strong {
   display: block;
-  font-size: 1.2rem;
+  font-size: 1rem;
   color: var(--gold);
 }
 
-.countdown span {
+.eid-celebration span {
   color: var(--muted);
-  font-size: 0.74rem;
+  font-size: 0.79rem;
 }
 
 .payment-grid {
@@ -518,12 +518,12 @@ textarea {
     grid-template-columns: 1fr;
   }
 
-  .countdown {
+  .eid-celebration {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .countdown strong {
-    font-size: 1.05rem;
+  .eid-celebration strong {
+    font-size: 0.95rem;
   }
 
   .three-scene {
@@ -561,7 +561,7 @@ textarea {
     font-size: 1.25rem;
   }
 
-  .countdown {
+  .eid-celebration {
     grid-template-columns: 1fr;
   }
 

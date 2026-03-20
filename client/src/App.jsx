@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
 const paymentMethodOptions = ["bKash", "Nagad", "Bank"];
@@ -11,26 +11,6 @@ const isValidTrxId = (trxId, paymentMethod) => {
   }
   return genericTrxIdRegex.test(trxId);
 };
-
-function useCountdown(targetDate) {
-  const [remaining, setRemaining] = useState(() => Math.max(0, new Date(targetDate) - Date.now()));
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRemaining(Math.max(0, new Date(targetDate) - Date.now()));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [targetDate]);
-
-  return useMemo(() => {
-    const totalSeconds = Math.floor(remaining / 1000);
-    const days = Math.floor(totalSeconds / 86400);
-    const hours = Math.floor((totalSeconds % 86400) / 3600);
-    const mins = Math.floor((totalSeconds % 3600) / 60);
-    const secs = totalSeconds % 60;
-    return { days, hours, mins, secs, ended: remaining <= 0 };
-  }, [remaining]);
-}
 
 function ThreeScene() {
   const mountRef = useRef(null);
@@ -303,8 +283,6 @@ export default function App() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const countdown = useCountdown(details?.eidDate || new Date(Date.now() + 86400000).toISOString());
-
   const copyText = async (text) => {
     try {
       await navigator.clipboard.writeText(text);
@@ -479,22 +457,18 @@ export default function App() {
           <p className="festival-badge">Crescent Night • Lantern Glow • Eid Blessings</p>
           <p className="note">{details?.note || "Preparing your festive Eidy experience and payment channels..."}</p>
 
-          <div className="countdown">
+          <div className="eid-celebration">
             <div>
-              <strong>{String(countdown.days).padStart(2, "0")}</strong>
-              <span>Days</span>
+              <strong>Eid Is Live</strong>
+              <span>Celebrating together with joy and gratitude</span>
             </div>
             <div>
-              <strong>{String(countdown.hours).padStart(2, "0")}</strong>
-              <span>Hours</span>
+              <strong>Salami Open</strong>
+              <span>Send your Eidy anytime during Eid days</span>
             </div>
             <div>
-              <strong>{String(countdown.mins).padStart(2, "0")}</strong>
-              <span>Min</span>
-            </div>
-            <div>
-              <strong>{String(countdown.secs).padStart(2, "0")}</strong>
-              <span>Sec</span>
+              <strong>Dua Matters</strong>
+              <span>Your wishes and prayers are always appreciated</span>
             </div>
           </div>
         </div>

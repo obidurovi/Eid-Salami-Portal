@@ -5,6 +5,30 @@ const paymentMethodOptions = ["bKash", "Nagad", "Bank"];
 const bkashTrxIdRegex = /^[A-Z0-9]{10}$/;
 const genericTrxIdRegex = /^[A-Za-z0-9]{8,30}$/;
 
+const FALLBACK_DETAILS = {
+  owner: "Obidur Rahman",
+  city: "Dhaka, Bangladesh",
+  note: "Eid Mubarak! Your salami and duas mean a lot to me.",
+  payment: {
+    bkash: {
+      number: "01518951708",
+      accountType: "Personal",
+    },
+    nagad: {
+      number: "01732496375",
+      accountType: "Personal",
+    },
+    bank: {
+      bankName: "Islami Bank Limited",
+      branch: "Kasba Branch",
+      accountName: "MD Obidur Rahman Bhuiyan",
+      accountNumber: "20503446700096511",
+      routing: "",
+      swift: "",
+    },
+  },
+};
+
 const isValidTrxId = (trxId, paymentMethod) => {
   if (paymentMethod === "bKash") {
     return bkashTrxIdRegex.test(trxId);
@@ -268,12 +292,16 @@ export default function App() {
   useEffect(() => {
     const load = async () => {
       const detailsRes = await fetch("/api/details");
+      if (!detailsRes.ok) {
+        throw new Error("details api failed");
+      }
       const detailsJson = await detailsRes.json();
       setDetails(detailsJson);
     };
 
     load().catch(() => {
-      setToast("Could not load everything. Please check backend/API.");
+      setDetails(FALLBACK_DETAILS);
+      setToast("Using fallback details. API is temporarily unavailable.");
     });
   }, []);
 

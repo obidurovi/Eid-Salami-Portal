@@ -1,0 +1,576 @@
+:root {
+  --bg: #051814;
+  --bg-soft: #0f3128;
+  --ink: #f8f2df;
+  --muted: #bed5cc;
+  --gold: #f5c56f;
+  --rose: #f08eb1;
+  --mint: #7be2c3;
+  --panel: rgba(8, 34, 28, 0.74);
+  --line: rgba(245, 208, 134, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(920px 520px at 14% 10%, #1f5f4d 0%, transparent 72%),
+    radial-gradient(920px 500px at 90% 14%, #5a243e 0%, transparent 67%),
+    radial-gradient(780px 480px at 50% 95%, #204a3f 0%, transparent 64%),
+    linear-gradient(152deg, #041510 0%, #082019 52%, #041510 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: clamp(0.85rem, 2.4vw, 1.3rem);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(30px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-orb-a {
+  width: 230px;
+  height: 230px;
+  background: rgba(245, 198, 111, 0.2);
+  left: -60px;
+  top: 220px;
+}
+
+.bg-orb-b {
+  width: 300px;
+  height: 300px;
+  background: rgba(123, 226, 195, 0.15);
+  right: -90px;
+  bottom: 120px;
+}
+
+.hero,
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(0.8rem, 2vw, 1rem);
+  background:
+    radial-gradient(500px 280px at 10% 0%, rgba(244, 194, 102, 0.12), transparent 65%),
+    linear-gradient(130deg, rgba(6, 28, 22, 0.88), rgba(11, 41, 33, 0.78));
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: clamp(0.9rem, 2.5vw, 1.3rem);
+  backdrop-filter: blur(6px);
+  animation: reveal 0.9s ease;
+  box-shadow: 0 16px 40px rgba(3, 13, 10, 0.35);
+}
+
+.hero-copy,
+.hero-visual,
+.wish-form-wrap,
+.wish-wall {
+  min-width: 0;
+}
+
+.kicker {
+  letter-spacing: 0.16em;
+  font-size: 0.76rem;
+  color: #ffdca1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Cinzel", serif;
+  margin: 0;
+}
+
+h1 {
+  margin-top: 0.4rem;
+  font-size: clamp(1.7rem, 4vw, 3.1rem);
+  line-height: 1.15;
+}
+
+.city {
+  color: #f6d39f;
+  font-weight: 700;
+  margin-top: 0.55rem;
+}
+
+.festival-badge {
+  margin: 0.5rem 0 0;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  color: #f6e5bf;
+  border: 1px solid rgba(245, 197, 111, 0.35);
+  background: linear-gradient(90deg, rgba(245, 197, 111, 0.16), rgba(240, 142, 177, 0.14));
+  border-radius: 999px;
+  font-size: 0.74rem;
+  padding: 0.25rem 0.6rem;
+  max-width: 100%;
+}
+
+.note {
+  color: var(--muted);
+  margin-top: 0.5rem;
+  max-width: 56ch;
+  overflow-wrap: anywhere;
+}
+
+.three-scene {
+  height: 320px;
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(245, 197, 111, 0.3);
+  background:
+    radial-gradient(280px 180px at 70% 20%, rgba(245, 197, 111, 0.18), transparent 72%),
+    linear-gradient(140deg, rgba(12, 43, 34, 0.45), rgba(7, 24, 19, 0.32));
+}
+
+.countdown {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(60px, 1fr));
+  gap: clamp(0.4rem, 1.5vw, 0.55rem);
+}
+
+.countdown div {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(245, 197, 111, 0.19);
+  padding: 0.5rem;
+  border-radius: 0.8rem;
+  min-width: 0;
+}
+
+.countdown strong {
+  display: block;
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+.countdown span {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.payment-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.payment-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 1rem;
+  padding: 0.95rem;
+  box-shadow: 0 12px 30px rgba(3, 13, 10, 0.32);
+  animation: rise 0.8s ease;
+}
+
+.payment-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.payment-card header p {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.payment-card header span {
+  font-size: 0.74rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  padding: 0.2rem 0.45rem;
+}
+
+.payment-card h3 {
+  margin-top: 0.62rem;
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.payment-card ul {
+  margin: 0.56rem 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.payment-card button,
+.wish-form-wrap button {
+  border: 0;
+  border-radius: 0.72rem;
+  padding: 0.68rem 0.8rem;
+  min-height: 44px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #1a2417;
+  background: linear-gradient(90deg, #f5ca7c, #f4e2a7);
+}
+
+.submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submit-btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  border: 2px solid rgba(16, 23, 38, 0.25);
+  border-top-color: #101726;
+  animation: spin 0.8s linear infinite;
+}
+
+.wish-section {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0.8rem;
+}
+
+.wish-form-wrap,
+.wish-wall {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 0.95rem;
+}
+
+.wish-form-wrap form {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+input,
+textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.66rem;
+  color: var(--ink);
+  padding: 0.68rem 0.7rem;
+  min-height: 44px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.method-picker p {
+  margin: 0 0 0.45rem;
+  color: #ffd8ad;
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+}
+
+.method-chip-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.method-chip {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.66rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  padding: 0.68rem 0.35rem;
+  min-height: 44px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.method-chip:hover {
+  border-color: rgba(255, 213, 145, 0.55);
+  background: rgba(255, 221, 173, 0.1);
+}
+
+.method-chip.active {
+  border-color: rgba(245, 202, 124, 0.9);
+  background: linear-gradient(90deg, rgba(245, 197, 111, 0.29), rgba(240, 142, 177, 0.13));
+  box-shadow: inset 0 0 0 1px rgba(248, 221, 162, 0.45);
+}
+
+.method-chip:focus-visible {
+  outline: 2px solid rgba(255, 218, 157, 0.7);
+  outline-offset: 2px;
+}
+
+.wish-list {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.45rem;
+  max-height: 410px;
+  overflow: auto;
+}
+
+.wish-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.8rem;
+  padding: 0.62rem;
+}
+
+.wish-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wish-head span {
+  font-size: 0.72rem;
+  padding: 0.17rem 0.5rem;
+  border-radius: 999px;
+  color: white;
+}
+
+.wish-card p {
+  margin: 0.4rem 0 0;
+  color: #dbe4f7;
+}
+
+.wish-card small {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #ffdca5;
+}
+
+.empty {
+  margin: 0;
+  color: var(--muted);
+}
+
+.success-popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(6, 12, 24, 0.68);
+  backdrop-filter: blur(6px);
+}
+
+.success-popup {
+  width: min(460px, 100%);
+  background:
+    radial-gradient(260px 150px at 10% 0%, rgba(245, 197, 111, 0.18), transparent 75%),
+    linear-gradient(145deg, rgba(8, 35, 28, 0.96), rgba(13, 47, 38, 0.96));
+  border: 1px solid rgba(255, 230, 187, 0.3);
+  border-radius: 1rem;
+  padding: clamp(0.9rem, 2.2vw, 1.1rem);
+  box-shadow: 0 18px 38px rgba(2, 8, 19, 0.48);
+  animation: reveal 0.25s ease;
+}
+
+.success-kicker {
+  margin: 0;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd8a8;
+  font-size: 0.72rem;
+}
+
+.success-popup h3 {
+  margin-top: 0.4rem;
+  font-size: 1.45rem;
+}
+
+.success-popup p {
+  margin: 0.58rem 0 0;
+  color: #dbe4f7;
+  line-height: 1.5;
+}
+
+.success-popup button {
+  margin-top: 0.9rem;
+  border: 0;
+  border-radius: 0.68rem;
+  padding: 0.6rem 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: #101726;
+  background: linear-gradient(90deg, #ffd898, #ffeec6);
+}
+
+.toast {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  width: min(520px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+  background: rgba(255, 243, 214, 0.98);
+  color: #11180f;
+  border: 1px solid rgba(102, 76, 22, 0.25);
+  padding: 0.78rem 0.95rem;
+  border-radius: 0.85rem;
+  line-height: 1.45;
+  word-break: break-word;
+  font-weight: 700;
+  box-shadow: 0 16px 36px rgba(4, 10, 8, 0.35);
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .three-scene {
+    height: 280px;
+  }
+
+  .payment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wish-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .wish-section {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    border-radius: 1.2rem;
+  }
+
+  .payment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .three-scene {
+    height: 250px;
+  }
+}
+
+@media (max-width: 700px) {
+  .payment-grid,
+  .method-chip-row {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .countdown strong {
+    font-size: 1.05rem;
+  }
+
+  .three-scene {
+    height: 215px;
+  }
+
+  input,
+  textarea,
+  .payment-card button,
+  .wish-form-wrap button,
+  .method-chip {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .kicker {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+
+  h1 {
+    font-size: clamp(1.45rem, 7vw, 1.85rem);
+  }
+
+  .hero,
+  .payment-card,
+  .wish-form-wrap,
+  .wish-wall,
+  .success-popup {
+    border-radius: 0.9rem;
+  }
+
+  .success-popup h3 {
+    font-size: 1.25rem;
+  }
+
+  .countdown {
+    grid-template-columns: 1fr;
+  }
+
+  .toast {
+    right: 0.6rem;
+    left: 0.6rem;
+    bottom: calc(0.7rem + env(safe-area-inset-bottom));
+    max-width: none;
+    width: auto;
+    font-size: 0.95rem;
+  }
+}
